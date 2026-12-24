@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents – DOT AI Admin</title>
+<link rel="stylesheet" href="../static/css/admin.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <div class="brand">DOT AI</div>
+    <nav class="nav">
+      <a class="active" href="#" aria-current="page">Documents</a>
+    </nav>
+    <button class="btn ghost-inv" id="logout" type="button">Log out</button>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>Documents</h1>
+        <p>Upload, replace, restrict and remove the files your AI answers from.</p>
+      </div>
+      <button class="btn primary" id="btnUpload" type="button">Upload document</button>
+    </header>
+
+    <section class="filters" aria-label="Filters">
+      <label>Status
+        <select id="fStatus">
+          <option value="">All</option>
+          <option value="ready">Ready</option>
+          <option value="processing">Processing</option>
+          <option value="uploading">Uploading</option>
+          <option value="failed">Failed</option>
+        </select>
+      </label>
+      <label>Group
+        <input id="fGroup" type="text" placeholder="e.g. hr">
+      </label>
+      <label>Per page
+        <select id="fLimit"><option>10</option><option>25</option><option selected>50</option></select>
+      </label>
+      <button class="btn" id="btnApply" type="button">Apply</button>
+      <button class="btn plain" id="btnReset" type="button">Reset</button>
+    </section>
+
+    <section class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Document</th><th>Status</th><th>Allowed groups</th><th>Version</th><th>Updated</th><th class="r">Actions</th></tr>
+          </thead>
+          <tbody id="rows"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="pageInfo"></span>
+        <div>
+          <button class="btn" id="prev" type="button">Previous</button>
+          <button class="btn" id="next" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Upload (endpoints 1 + 2) -->
+<dialog id="dlgUpload">
+  <form method="dialog" id="formUpload">
+    <h2>Upload document</h2>
+    <label>File <input type="file" id="upFile" required></label>
+    <fieldset class="groups">
+      <legend>Allowed groups</legend>
+      <div class="chips" id="upChips"></div>
+    </fieldset>
+    <p class="hint">Leave groups empty if your backend treats that as "everyone".</p>
+    <p class="step" id="upStep" hidden></p>
+    <div class="actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Upload</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Replace (endpoint 4) -->
+<dialog id="dlgReplace">
+  <form method="dialog" id="formReplace">
+    <h2>Replace document</h2>
+    <p class="hint" id="rpName"></p>
+    <label>New file <input type="file" id="rpFile" required></label>
+    <p class="step" id="rpStep" hidden></p>
+    <div class="actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Replace</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Groups (endpoint 5) -->
+<dialog id="dlgGroups">
+  <form method="dialog" id="formGroups">
+    <h2>Edit allowed groups</h2>
+    <p class="hint" id="gpName"></p>
+    <fieldset class="groups">
+      <legend>Groups</legend>
+      <div class="chips" id="gpChips"></div>
+    </fieldset>
+    <div class="actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Delete (endpoint 6) -->
+<dialog id="dlgDelete">
+  <form method="dialog" id="formDelete">
+    <h2>Delete document?</h2>
+    <p class="hint" id="dlName"></p>
+    <p>This removes the document and it will no longer be used for answers. This can't be undone.</p>
+    <div class="actions">
+      <button class="btn plain" type="button" data-close>Cancel</button>
+      <button class="btn danger" type="submit">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="../static/js/admin.js"></script>
+</body>
+</html>

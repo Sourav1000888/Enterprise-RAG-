@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in – DocuAsk</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+<div class="container-fluid shell">
+  <div class="row min-vh-100">
+
+    <!-- Right: forms -->
+    <main class="col-12 form-panel">
+      <div class="form-box">
+
+        <div class="tabs" role="tablist" aria-label="Authentication">
+          <button id="tab-login" role="tab" aria-selected="true" aria-controls="login-form">Log in</button>
+          <button id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form">Sign up</button>
+        </div>
+
+        <div id="msg" class="alert-bw hidden" role="alert"></div>
+
+        <!-- LOGIN -->
+        <form id="login-form" novalidate role="tabpanel" aria-labelledby="tab-login">
+          <div class="mb-3">
+            <label class="form-label" for="l-email">Email</label>
+            <input type="email" class="form-control" id="l-email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label" for="l-pass">Password</label>
+            <div class="pw-wrap">
+              <input type="password" class="form-control" id="l-pass" placeholder="Your password" autocomplete="current-password" required>
+              <button type="button" class="pw-toggle" data-target="l-pass">Show</button>
+            </div>
+            <div class="invalid-feedback d-block hidden" id="l-pass-err">Enter your password.</div>
+          </div>
+          <div class="text-end mb-4"><a href="#" class="link-quiet" onclick="return false">Forgot password?</a></div>
+          <button class="btn-main" type="submit">Log in</button>
+        </form>
+
+        <!-- SIGN UP -->
+        <form id="signup-form" class="hidden" novalidate role="tabpanel" aria-labelledby="tab-signup">
+          <div class="mb-3">
+            <label class="form-label" for="s-name">Name</label>
+            <input type="text" class="form-control" id="s-name" placeholder="Your full name" autocomplete="name" required>
+            <div class="invalid-feedback">Enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="s-email">Email</label>
+            <input type="email" class="form-control" id="s-email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="s-pass">Password</label>
+            <div class="pw-wrap">
+              <input type="password" class="form-control" id="s-pass" placeholder="At least 8 characters" autocomplete="new-password" required>
+              <button type="button" class="pw-toggle" data-target="s-pass">Show</button>
+            </div>
+            <div class="invalid-feedback d-block hidden" id="s-pass-err">Use at least 8 characters.</div>
+          </div>
+          <button class="btn-main" type="submit">Create account</button>
+        </form>
+
+        <!-- Display-only social options (no action attached) -->
+        <div class="divider">or continue with</div>
+        <div class="social">
+          <button type="button"><b style="font-size:1.05rem">G</b> Google</button>
+          <button type="button"><b style="font-size:1.05rem">&lt;/&gt;</b> GitHub</button>
+          <button type="button"><svg viewBox="0 0 16 16"><path d="M1 1h6.800v6.800H1zM8.200 1H15v6.800H8.200zM1 8.200h6.800V15H1zM8.200 8.200H15V15H8.200z"/></svg> Microsoft</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="../js/auth.js"></script>
+</body>
+</html>

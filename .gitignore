@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+embedding_cache
+.deepeval
+app/__pycache__/
+worker/__pycache__/
+scripts/__pycache__/
+dot
+app/*
+!app/deleep.pdf
+!app/r.pdf
+!app/hr.pdf
+!app/engineer.pdf
+

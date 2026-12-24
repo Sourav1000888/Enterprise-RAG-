@@ -1,0 +1,11 @@
+.git
+.env
+dot
+.deepeval
+embedding_cache
+Eval
+infra
+scripts
+__pycache__/
+*.pyc
+.venv/

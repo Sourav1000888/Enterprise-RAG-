@@ -1,0 +1,75 @@
+/* Theme tokens: pure black & white. Reuse these across the whole app. */
+  :root{
+    --bg:#fff; --fg:#000; --muted:#6b6b6b; --line:#d9d9d9; --soft:#f3f3f3;
+    --inv-bg:#000; --inv-fg:#fff; --inv-muted:#a3a3a3; --inv-line:#333;
+    --radius:6px;
+  }
+  html,body{height:100%}
+  body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  .shell{min-height:100vh}
+
+  /* Left black panel */
+  .brand-panel{background:var(--inv-bg);color:var(--inv-fg);padding:3rem 4rem;display:flex;flex-direction:column;justify-content:space-between}
+  .logo{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem}
+  .logo i{width:22px;height:22px;background:#fff;border-radius:50%;display:inline-block;position:relative}
+  .logo i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#000;clip-path:inset(0 50% 0 0)}
+  .brand-panel h1{font-size:clamp(2.4rem,4.2vw,3.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;max-width:11ch}
+  .brand-panel p.lead{color:var(--inv-muted);max-width:34ch;font-size:1.05rem}
+
+  /* Mini preview of how the app answers */
+  .qa{border:1px solid var(--inv-line);border-radius:10px;padding:1.1rem 1.25rem;max-width:30rem;font-size:.95rem}
+  .qa .q{color:var(--inv-muted);margin-bottom:.7rem}
+  .qa .a{margin-bottom:.9rem;line-height:1.5}
+  .qa .src{display:flex;gap:.5rem;flex-wrap:wrap}
+  .qa .src span{border:1px solid var(--inv-line);border-radius:999px;padding:.15rem .7rem;font-size:.8rem;color:var(--inv-muted)}
+
+  /* Right form panel */
+.form-panel{
+  background-color:#f2f2f2;
+  background-image:radial-gradient(rgba(0,0,0,.22) 1px,transparent 1px);
+  background-size:22px 22px;
+  padding:2rem 1rem;
+}
+.form-box{
+  max-width:26rem;background:#fff;border:2px solid #000;
+  border-radius:14px;padding:2rem 1.75rem;
+}
+
+
+  .form-panel{display:flex;align-items:center;justify-content:center;padding:2rem 1.25rem}
+  .form-box{width:100%;max-width:25rem}
+  .m-logo{display:none;margin-bottom:2rem}
+  .tabs{display:flex;border:1px solid var(--fg);border-radius:var(--radius);padding:3px;margin-bottom:2rem}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--fg);padding:.6rem;border-radius:4px;font-weight:600;transition:background .15s,color .15s}
+  .tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+  h2.title{font-weight:800;letter-spacing:-.03em;font-size:1.9rem;margin-bottom:.35rem}
+  .sub{color:var(--muted);margin-bottom:1.6rem}
+
+  .form-label{font-weight:600;font-size:.9rem;margin-bottom:.3rem}
+  .form-control{border:1px solid var(--fg);border-radius:var(--radius);padding:.7rem .85rem;background:var(--bg);color:var(--fg);box-shadow:none}
+  .form-control::placeholder{color:#9a9a9a}
+  .form-control:focus{border-color:var(--fg);box-shadow:0 0 0 3px rgba(0,0,0,.18)}
+  .form-control.is-invalid{border-color:var(--fg);border-width:2px;background-image:none}
+  .invalid-feedback{color:var(--fg);font-size:.85rem;font-weight:600}
+  .pw-wrap{position:relative}
+  .pw-wrap .form-control{padding-right:4.2rem}
+  .pw-toggle{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);border:0;background:none;font-size:.82rem;font-weight:600;padding:.3rem .5rem;color:var(--fg)}
+  .pw-toggle:hover{text-decoration:underline}
+
+  .btn-main{width:100%;background:var(--fg);color:var(--bg);border:1px solid var(--fg);border-radius:var(--radius);padding:.75rem;font-weight:600;transition:background .15s,color .15s}
+  .btn-main:hover,.btn-main:focus-visible{background:var(--bg);color:var(--fg)}
+  .btn-main[disabled]{opacity:.55;pointer-events:none}
+  .link-quiet{color:var(--fg);font-size:.88rem;text-decoration:underline;text-underline-offset:3px}
+
+  .divider{display:flex;align-items:center;gap:.8rem;color:var(--muted);font-size:.85rem;margin:1.6rem 0 1.2rem}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+  .social{display:grid;gap:.6rem}
+  .social button{display:flex;align-items:center;justify-content:center;gap:.7rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:.65rem;font-weight:600;color:var(--fg);cursor:pointer}
+  .social button:hover{background:var(--soft)}
+  .social svg{width:18px;height:18px;fill:currentColor}
+  .alert-bw{border:1px solid var(--fg);border-radius:var(--radius);padding:.65rem .85rem;font-size:.9rem;margin-bottom:1rem;background:var(--soft)}
+  .hidden{display:none!important}
+
+  a:focus-visible,button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+  @media (max-width:991.98px){.m-logo{display:flex}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}

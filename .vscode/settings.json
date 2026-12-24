@@ -1,0 +1,16 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "db.wdyvkdvgwjgwflkbnzri.supabase.co",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "Supabase emp",
+            "database": "postgres",
+            "username": "postgres"
+        }
+    ],
+    "python.terminal.useEnvFile": true,
+    "C_Cpp.errorSquiggles": "disabled"
+}
