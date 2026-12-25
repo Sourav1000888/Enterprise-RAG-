@@ -1,5 +1,5 @@
 #Backend
-FROM python:3.12.7 AS backend
+FROM python:3.12.7
 
 WORKDIR /app
 
@@ -14,12 +14,3 @@ EXPOSE 7860
 
 CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","7860"]
 
-
-#Frontend
-FROM nginx:alpine AS frontend
-
-COPY static/ /usr/share/nginx/html
-
-EXPOSE 80
-
-CMD ["nginx", "-g", "daemon off;"]

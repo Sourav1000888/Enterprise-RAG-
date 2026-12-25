@@ -63,7 +63,7 @@ for test_result in results.test_results:
 
 
 
-with open("eval_report.json", "w", encoding="utf-8") as f:
+with open("eval_report_preci_recal.json", "w", encoding="utf-8") as f:
     json.dump(readable_report, f, indent=4, ensure_ascii=False)
 
 print("Report saved to eval report.json")

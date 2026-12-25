@@ -154,8 +154,8 @@ flowchart TD
 ├── README.md
 ├── Dockerfile
 ├──.gitignore
-├── .env
-└── .github/workflows/         # GitHub Actions pipelines
+├──.dockerignore
+└── .env
 ```
 
 ## Prerequisites

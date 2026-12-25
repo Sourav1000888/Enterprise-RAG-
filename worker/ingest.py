@@ -73,7 +73,7 @@ splitter = RecursiveCharacterTextSplitter(
 )
 
 
-@traceable("process_supabase_key")
+@traceable(name="process_supabase_key")
 def process_supabase_key(key, role):
     s = settings()
 
