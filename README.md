@@ -22,35 +22,34 @@ The project shows how document processing, question answering, security, auditin
 
 **Auth Page**
 <p align="center">
-  <img src="Screenshot 2026-12-23 203238.png", width="48%" />
+  <img src="Screenshot 2026-12-23 203238.png", width="46%" />
 
-<img src="Screenshot 2026-12-23 203300.png", width="48%" />
+<img src="Screenshot 2026-12-23 203300.png", width="46%" />
 </p>
 
 **Home Page**
 <p align="center">
-  <img src="Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="48%" />
-  <img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="46%" />
+  <img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="46%" />
 </p>
 
 <p align="center">
-  <img src="Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="55%" />
 </p>
 
 **Admin Page**
 <p align="center">
-
-  <img src="Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="48%" />
-  <img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="46%" />
+  <img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="46%" />
 </p>
 
 <p align="center">
-  <img src="Screenshot 2026-12-26 112338.png", width="48%" />
-  <img src="Screenshot 2026-12-26 112351.png", width="48%" />
+  <img src="Screenshot 2026-12-26 112338.png", width="46%" />
+  <img src="Screenshot 2026-12-26 112351.png", width="46%" />
 </p>
 
 <p align="center">
-  <img src="Screenshot 2026-12-26 112404.png", width="48%" />
+  <img src="Screenshot 2026-12-26 112404.png", width="55%" />
 </p>
 
 
