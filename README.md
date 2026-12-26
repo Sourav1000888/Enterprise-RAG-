@@ -15,43 +15,28 @@
 
 It uses **FastAPI** for the backend, **LangGraph** for the AI workflow, **Hugging Face and Google gemini** models, **Pinecone** for vector search, **Supabase** for authentication, database and file storage, and **HTML, CSS and JavaScript** for the frontend.
 
-The project shows how document processing, question answering, security, auditing and observability work together in one AI application.
 
+## Role-Based Access Control (RBAC) & Architecture
 
-### User Interface
+This RAG system supports multi-tenant document isolation and strict Role-Based Access Control (RBAC) across three user roles:
 
-**Auth Page**
-<p align="center">
-  <img src="Screenshot 2026-12-23 203238.png", width="46%" />
+### 1. Regular Users
+**Personal Workspace:** Users can upload and chat exclusively with their own personal documents.
+**Data Isolation:** Complete isolation ensures persoanl files remain private and inaccessible to other users or employees.
 
-<img src="Screenshot 2026-12-23 203300.png", width="46%" />
-</p>
+### 2. Employees (Unified Search)
+**Dual Access:** Employees can query both their **personal documents** and **authorized company documents** simultaneously in a single chat interface.
+**Department/Group Filtering:** Access to internal company documents is strictly governed by group permissions (e.g., HR, Engineering, Management). Employees can only retrive information from documents explicitly tagged for their assigned department(s).
 
-**Home Page**
-<p align="center">
-  <img src="Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="46%" />
-  <img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="46%" />
-</p>
+### 3. Admin
+**Knowledge Base Management:** Only Admins have privileges to **upload, update, replace, and delete** company-wide documents.
+**Permission Control:** Admins assign department/group access tags ('allowed_groups') during upload to control document visibility across the organization.
 
-<p align="center">
-  <img src="Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="55%" />
-</p>
-
-**Admin Page**
-<p align="center">
-  <img src="Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="46%" />
-  <img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="46%" />
-</p>
-
-<p align="center">
-  <img src="Screenshot 2026-12-26 112338.png", width="46%" />
-  <img src="Screenshot 2026-12-26 112351.png", width="46%" />
-</p>
-
-<p align="center">
-  <img src="Screenshot 2026-12-26 112404.png", width="55%" />
-</p>
-
+| Role | Personal Docs | Company Docs Access | Document Management (Upload/Replace/Delete/Modify Groups) |
+| :--- | :---: | :---: | :---: |
+| **User** | ✅ (Own only) | ❌ | Personal docs only |
+| **Employee** | ✅ (Own only) | ✅ (Based on Dept/Group) | Personal docs only |
+| **Admin** | ✅ (Own only) | ✅ (Full Access) | ✅ Full Company Docs Control | 
 
 
 ### Key Features
@@ -203,6 +188,41 @@ Caching is used to avoid repeated work and requests:
 - **User checks:** reduces repeated requests to Supabase.
 - **Pinecone:** reuses the index connection and search results.
 - **embedding cache:** cache uploaded docs and queries.
+
+
+## User Interface
+
+**Auth Page**
+<p align="center">
+  <img src="Screenshot 2026-12-23 203238.png", width="46%" />
+
+  <img src="Screenshot 2026-12-23 203300.png", width="46%" />
+</p>
+
+**Home Page**
+<p align="center">
+  <img src="Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="46%" />
+  <img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="46%" />
+</p>
+
+<p align="center">
+  <img src="Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="55%" />
+</p>
+
+**Admin Page**
+<p align="center">
+  <img src="Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="46%" />
+  <img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="46%" />
+</p>
+
+<p align="center">
+  <img src="Screenshot 2026-12-26 112338.png", width="46%" />
+  <img src="Screenshot 2026-12-26 112351.png", width="46%" />
+</p>
+
+<p align="center">
+  <img src="Screenshot 2026-12-26 112404.png", width="55%" />
+</p>
 
 ## Quick Start
 
