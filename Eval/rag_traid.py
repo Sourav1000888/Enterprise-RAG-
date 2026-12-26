@@ -1,6 +1,8 @@
 # pip install -U deepeval
 # export OPENAI_API_KEY=...
 # python test_rag_triad.py
+import os
+os.environ["LANGSMITH_TRACING"] = "false"
 
 from deepeval import evaluate
 from deepeval.metrics import (
@@ -12,6 +14,7 @@ from deepeval.test_case import LLMTestCase
 import json
 from app.rag import chat_for_eval, Principal
 
+#set default model Groq
 
 user_data = Principal(user_id='99826d73-662d-4470-9df1-cb6a9c34b9b2', category='employee', role='employee', name='nihal tiwari', groups=['hr'])
 
@@ -34,11 +37,11 @@ def main():
 
     metrics = [
         # 1. Context relevance: query <-> retrieved context
-        ContextualRelevancyMetric(threshold=THRESHOLD, include_reason=True),
+        ContextualRelevancyMetric(threshold=THRESHOLD, include_reason=False),
         # 2. Groundedness: retrieved context <-> answer
-        FaithfulnessMetric(threshold=THRESHOLD, include_reason=True),
+        FaithfulnessMetric(threshold=THRESHOLD, include_reason=False),
         # 3. Answer relevance: query <-> answer
-        AnswerRelevancyMetric(threshold=THRESHOLD, include_reason=True),
+        AnswerRelevancyMetric(threshold=THRESHOLD, include_reason=False),
     ]
 
     results = evaluate(test_cases=test_cases, metrics=metrics)
@@ -51,7 +54,7 @@ def main():
             metrics_summary[m.name] = {
                 "score": round(m.score, 2) if m.score is not None else None,
                 "passed": m.success,
-                "reason": m.reason
+                # "reason": m.reason
             }
 
     readable_report.append({

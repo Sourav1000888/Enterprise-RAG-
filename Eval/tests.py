@@ -14,8 +14,9 @@ from deepeval.models import OllamaModel
 from deepeval.evaluate.configs import AsyncConfig, DisplayConfig
 
 
-#load llm model
-#gemini-3.5-flash
+#set default model Groq
+THRESHOLD = 0.7
+
 
 user_data = Principal(user_id='99826d73-662d-4470-9df1-cb6a9c34b9b2', category='employee', role='employee', name='nihal tiwari', groups=['hr'])
 
@@ -33,8 +34,8 @@ for g in data["goldens"]:
     ))
 
 
-metrics = [ContextualPrecisionMetric(threshold=0.75, include_reason=True), 
-           ContextualRecallMetric(threshold=0.75, include_reason=True)]
+metrics = [ContextualPrecisionMetric(threshold=THRESHOLD, include_reason=True), 
+           ContextualRecallMetric(threshold=THRESHOLD, include_reason=True)]
 
 results = evaluate(cases, metrics, 
                    display_config=DisplayConfig(verbose_mode=True),

@@ -12,7 +12,6 @@ from app.storage import sb, BUCKET
 from app.vector import get_vectorstore
 from app.config import settings
 from app.db import connection, audit
-from langsmith import traceable
 # from app.observability import trace, initialize
 
 # initialize()
@@ -25,7 +24,6 @@ logging.basicConfig(
 log = logging.getLogger("atlas.worker")
 s = settings()
 
-@traceable(name="load documents")
 def load_document(blob: bytes, suffix: str):
 
     with tempfile.NamedTemporaryFile(
@@ -73,7 +71,6 @@ splitter = RecursiveCharacterTextSplitter(
 )
 
 
-@traceable(name="process_supabase_key")
 def process_supabase_key(key, role):
     s = settings()
 

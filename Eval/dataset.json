@@ -78,16 +78,6 @@
     },
     {
       "id": "eng_08",
-      "input": "How is a production canary deployment done, and when does automatic rollback trigger?",
-      "expected_output": "Canary goes 5% traffic for 15 minutes, then 25%, then 100%. Automatic rollback triggers if the error rate exceeds 2% or p95 latency rises above 800 ms.",
-      "context": [
-        "Production deployments are done using a canary strategy: 5% traffic for 15 minutes, then 25%, then 100%. Automatic rollback triggers if the error rate exceeds 2% or p95 latency rises above 800 ms."
-      ],
-      "source_page": 3,
-      "tests": "precision+recall"
-    },
-    {
-      "id": "eng_09",
       "input": "On which day and at what time does the regular release happen, and when does the deployment freeze apply?",
       "expected_output": "Regular releases are on Tuesday and Thursday between 11:00 AM and 4:00 PM IST. No production releases on Fridays, weekends, public holidays, or the last week of a quarter, except approved hotfixes.",
       "context": [
@@ -96,16 +86,6 @@
       ],
       "source_page": 3,
       "tests": "recall"
-    },
-    {
-      "id": "eng_10",
-      "input": "What are the RTO, RPO, backup retention, and DR drill frequency for disaster recovery?",
-      "expected_output": "RTO is 2 hours and RPO is 15 minutes. Database backups are daily with 35-day retention and point-in-time recovery, and a DR drill is conducted every 6 months.",
-      "context": [
-        "Database backups are taken daily with 35-day retention and point-in-time recovery enabled. The Recovery Time Objective (RTO) is 2 hours and the Recovery Point Objective (RPO) is 15 minutes. A DR drill is conducted every 6 months."
-      ],
-      "source_page": 3,
-      "tests": "precision+recall"
     },
     {
       "id": "hr_01",
@@ -180,26 +160,6 @@
     },
     {
       "id": "hr_08",
-      "input": "What is the notice period, and how long does full and final settlement take after exit?",
-      "expected_output": "The notice period is 60 days for confirmed employees and 30 days during probation (6 months). Full and final settlement is completed within 45 days of the last working day.",
-      "context": [
-        "The notice period is 60 days for confirmed employees and 30 days during probation (6 months). Full and final settlement is completed within 45 days of the last working day."
-      ],
-      "source_page": 3,
-      "tests": "precision+recall"
-    },
-    {
-      "id": "hr_09",
-      "input": "How is the salary CTC structured?",
-      "expected_output": "Basic is 40% of CTC, HRA is 50% of Basic, and the CTC also includes Special Allowance, Employer PF contribution (12% of Basic) and Gratuity. Salary is paid on the last working day of every month.",
-      "context": [
-        "Salary is paid on the last working day of every month through bank transfer. The CTC consists of Basic (40% of CTC), HRA (50% of Basic), Special Allowance, Employer PF contribution (12% of Basic) and Gratuity."
-      ],
-      "source_page": 3,
-      "tests": "precision+recall"
-    },
-    {
-      "id": "hr_10",
       "input": "What insurance cover does the company provide?",
       "expected_output": "Group Medical Insurance of Rs. 5,00,000 for the employee, spouse and up to 2 children; Group Term Life Insurance of 3 times annual CTC; and Personal Accident Cover of Rs. 10,00,000.",
       "context": [

@@ -13,17 +13,59 @@
 
 **DOT AI** is a full-stack, educational enterprise knowledge assistant. Users can ask questions in natural language and get answers from uploaded company documents using **Retrieval-Augmented Generation (RAG)**.
 
-It uses **FastAPI** for the backend, **LangGraph** for the AI workflow, **Hugging Face and OpenAI** models, **Pinecone** for vector search, **Supabase** for authentication, database and file storage, and **HTML, CSS and JavaScript** for the frontend.
+It uses **FastAPI** for the backend, **LangGraph** for the AI workflow, **Hugging Face and Google gemini** models, **Pinecone** for vector search, **Supabase** for authentication, database and file storage, and **HTML, CSS and JavaScript** for the frontend.
 
 The project shows how document processing, question answering, security, auditing and observability work together in one AI application.
 
 
 ### User Interface
+
+<p align="center">
 **Login Page**
-![alt text](<Screenshot 2026-12-23 203238.png>  )
+  <img src="Screenshot 2026-12-23 203238.png", width="48%" />
 
 **SignUp Page**
-![alt text](<Screenshot 2026-12-23 203300.png>)
+<img src="Screenshot 2026-12-23 203300.png", width="48%" />
+</p>
+
+
+<p align="center">
+**Home Page**
+  <img src="c:\Users\Sourav\Downloads\Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="48%" />
+
+**Upload**
+<img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="48%" />
+</p>
+
+<p align="center">
+**Chat**
+  <img src="c:\Users\Sourav\Downloads\Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="48%" />
+</p>
+
+![alt text](<>)
+<p align="center">
+**Admin Page**
+  <img src="c:\Users\Sourav\Downloads\Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="48%" />
+
+**Upload**
+<img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="48%" />
+</p>
+
+<p align="center">
+**Delete**
+  <img src="Screenshot 2026-12-26 112338.png", width="48%" />
+
+**Update Groups**
+<img src="![alt text](<Screenshot 2026-12-26 112351.png>)", width="48%" />
+</p>
+
+
+<p align="center">
+**Replace Docs**
+  <img src="c:\Users\Sourav\OneDrive\Pictures\Screenshots\Screenshot 2026-12-26 112404.png", width="48%" />
+</p>
+
+
 
 ### Key Features
 
@@ -49,7 +91,7 @@ The project shows how document processing, question answering, security, auditin
 | Frontend | HTML, CSS, JavaScript | Browser-based user interface |
 | Security | Supabase Auth | Authentication & Authorization | 
 | Orchestration | LangGraph | Stateful RAG workflow |
-| LLM | OpenAI APIs | Response generation |
+| LLM | Google gemini APIs - gemini-3.8-flash | Response generation |
 | Embeddings | HuggingFace — sentence-transformers/all-MiniLM-L6-v2 | Document and query vectors (384 dimensions in this project) |
 | Vector database | Pinecone | Semantic retrieval and document chunk indexing |
 | Object storage | Supabase S3 Bucket | Original uploaded documents |
@@ -90,7 +132,7 @@ flowchart TD
     API --> GR[LangGraph RAG + guardrails]
     GR -->|Conversation history| DB
     GR -->|Vector retrieval| PC
-    GR -->|Generate answer| OPENAI[gpt-4o-mini]
+    GR -->|Generate answer| Google gemini[gemini-3.8-flash]
     GR -->|Answer + sources| API
     API --> U
     API -->|feedback, audit| DB
@@ -173,6 +215,7 @@ flowchart TD
 Caching is used to avoid repeated work and requests:
 - **User checks:** reduces repeated requests to Supabase.
 - **Pinecone:** reuses the index connection and search results.
+- **embedding cache:** cache uploaded docs and queries.
 
 ## Quick Start
 
@@ -216,9 +259,9 @@ python -m pip install -r requirements.txt
 ```dotenv
 EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
 HUGGINGFACE_API_KEY=''
-OPENAI_API_KEY=''
+GEMINI_API_KEY=''
 OLLAMA_API_KEY=''
-CHAT_MODEL=gpt-4o-mini
+CHAT_MODEL=gimini-3.8-flash
 EMBED_DIM=384
 
 PINECONE_API_KEY=your-pinecone-key
