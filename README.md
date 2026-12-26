@@ -20,49 +20,37 @@ The project shows how document processing, question answering, security, auditin
 
 ### User Interface
 
+**Auth Page**
 <p align="center">
-**Login Page**
   <img src="Screenshot 2026-12-23 203238.png", width="48%" />
 
-**SignUp Page**
 <img src="Screenshot 2026-12-23 203300.png", width="48%" />
 </p>
 
-
-<p align="center">
 **Home Page**
-  <img src="c:\Users\Sourav\Downloads\Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="48%" />
-
-**Upload**
-<img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="48%" />
+<p align="center">
+  <img src="Screenshot_25-12-2026_15011_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_25-12-2026_14941_127.0.0.1.jpeg", width="48%" />
 </p>
 
 <p align="center">
-**Chat**
-  <img src="c:\Users\Sourav\Downloads\Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_25-12-2026_14844_127.0.0.1.jpeg", width="48%" />
 </p>
 
-![alt text](<>)
-<p align="center">
 **Admin Page**
-  <img src="c:\Users\Sourav\Downloads\Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="48%" />
+<p align="center">
 
-**Upload**
-<img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_26-12-2026_112259_127.0.0.1.jpeg", width="48%" />
+  <img src="Screenshot_26-12-2026_112320_127.0.0.1.jpeg", width="48%" />
 </p>
 
 <p align="center">
-**Delete**
   <img src="Screenshot 2026-12-26 112338.png", width="48%" />
-
-**Update Groups**
-<img src="![alt text](<Screenshot 2026-12-26 112351.png>)", width="48%" />
+  <img src="Screenshot 2026-12-26 112351.png", width="48%" />
 </p>
 
-
 <p align="center">
-**Replace Docs**
-  <img src="c:\Users\Sourav\OneDrive\Pictures\Screenshots\Screenshot 2026-12-26 112404.png", width="48%" />
+  <img src="Screenshot 2026-12-26 112404.png", width="48%" />
 </p>
 
 
